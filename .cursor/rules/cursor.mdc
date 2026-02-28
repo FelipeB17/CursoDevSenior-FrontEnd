@@ -58,3 +58,58 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Package Structure
+
+Organize the application by type and feature. Place each artifact in the folder that matches its role.
+
+### Proposed folder layout under `src/app/`
+
+```
+src/app/
+├── core/                    # Singleton services, guards, interceptors (app-wide, loaded once)
+│   ├── guards/
+│   ├── interceptors/
+│   ├── services/
+│   └── core.module.ts       # Optional: only if you need a barrel or bootstrap logic
+├── shared/                  # Reusable UI and utilities (no app business logic)
+│   ├── components/
+│   ├── directives/
+│   ├── pipes/
+│   └── shared.module.ts     # Optional barrel
+├── layout/                  # Shell: header, footer, sidebar, main wrapper
+│   ├── header/
+│   ├── footer/
+│   └── main-layout/
+├── features/                # Feature areas (one folder per feature)
+│   ├── reservations/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── reservations.routes.ts
+│   │   └── index.ts
+│   ├── auth/
+│   └── ...
+├── app.config.ts
+├── app.routes.ts
+├── app.ts
+└── app.html
+```
+
+### Where to put what
+
+| Type | Folder | Example |
+|------|--------|--------|
+| App-wide singletons (auth, API base) | `core/services/` | `AuthService`, `ApiService` |
+| Guards, interceptors | `core/guards/`, `core/interceptors/` | `AuthGuard`, `TokenInterceptor` |
+| Reusable UI (buttons, cards, inputs) | `shared/components/` | `AppButton`, `DataTable` |
+| Pipes, directives | `shared/pipes/`, `shared/directives/` | `DateFormatPipe`, `AutoFocusDirective` |
+| Shell / chrome | `layout/` | `HeaderComponent`, `MainLayoutComponent` |
+| Feature-specific components & services | `features/<feature>/` | `ReservationListComponent`, `ReservationService` |
+| Feature routes | `features/<feature>/` | `reservations.routes.ts` (lazy-loaded) |
+
+### Rules
+
+- One feature per folder under `features/`; keep components and services for that feature inside it.
+- Keep `core/` and `shared/` free of feature-specific business logic.
+- Use `index.ts` (or barrel files) in feature folders to expose public API only.
+- Reference shared and core items via `@app/core/...` and `@app/shared/...` path aliases if configured.

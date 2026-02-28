@@ -1,0 +1,92 @@
+<div class="form-container">
+  <a routerLink="/reservas" class="back-link">← Volver a reservas</a>
+  <div class="form-card">
+    <h1 class="form-title">Nueva reserva</h1>
+    <p class="form-subtitle">Completa los datos para crear una reserva</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="reserva-form">
+      <div class="field">
+        <label for="nombreCliente">Nombre del cliente <span class="required">*</span></label>
+        <input
+          id="nombreCliente"
+          type="text"
+          formControlName="nombreCliente"
+          placeholder="Ej. María García"
+          class="input"
+          [class.input--invalid]="hasError('nombreCliente', 'required') || hasError('nombreCliente', 'minlength')"
+        />
+        @if (hasError('nombreCliente', 'required')) {
+          <span class="error-msg">El nombre es obligatorio.</span>
+        }
+        @if (hasError('nombreCliente', 'minlength') && !hasError('nombreCliente', 'required')) {
+          <span class="error-msg">El nombre debe tener al menos 2 caracteres.</span>
+        }
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="fecha">Fecha <span class="required">*</span></label>
+          <input
+            id="fecha"
+            type="date"
+            formControlName="fecha"
+            class="input"
+            [class.input--invalid]="hasError('fecha', 'required')"
+          />
+          @if (hasError('fecha', 'required')) {
+            <span class="error-msg">La fecha es obligatoria.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="hora">Hora <span class="required">*</span></label>
+          <input
+            id="hora"
+            type="time"
+            formControlName="hora"
+            class="input"
+            [class.input--invalid]="hasError('hora', 'required')"
+          />
+          @if (hasError('hora', 'required')) {
+            <span class="error-msg">La hora es obligatoria.</span>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="servicio">Servicio <span class="required">*</span></label>
+        <select
+          id="servicio"
+          formControlName="servicio"
+          class="input input--select"
+          [class.input--invalid]="hasError('servicio', 'required')"
+        >
+          <option value="" disabled>Selecciona un servicio</option>
+          @for (s of serviciosOpciones; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+        @if (hasError('servicio', 'required')) {
+          <span class="error-msg">Debes seleccionar un servicio.</span>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="cancel()"
+          [disabled]="submitting()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn--primary"
+          [disabled]="form.invalid || submitting()"
+        >
+          {{ submitting() ? 'Guardando...' : 'Crear reserva' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

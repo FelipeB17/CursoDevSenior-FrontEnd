@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global styles – Reservas */
+:root {
+  --color-primary: #0f766e;
+  --color-primary-light: #0d9488;
+  --color-primary-dark: #0d5c56;
+  --color-surface: #ffffff;
+  --color-bg: #f0fdfa;
+  --color-bg-alt: #ccfbf1;
+  --color-text: #1a1a2e;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 20px rgba(15, 118, 110, 0.12);
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --transition: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(160deg, var(--color-bg) 0%, #e0f2f1 100%);
+  min-height: 100vh;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,60 @@
+<div class="reservas-container">
+  <div class="header-row">
+    <h1>Reservas</h1>
+    <a routerLink="/reservas/nueva" class="btn-nueva">Nueva reserva</a>
+  </div>
+
+  @if (loading()) {
+    <p class="loading">Cargando reservas...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <table class="reservas-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Servicio</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reserva of reservas(); track reserva.id) {
+          <tr [class.cancelada]="reserva.status === 'CANCELADA'">
+            <td>{{ reserva.id }}</td>
+            <td>{{ reserva.clientName }}</td>
+            <td>{{ reserva.date }}</td>
+            <td>{{ reserva.time }}</td>
+            <td>{{ reserva.service }}</td>
+            <td>
+              <span class="status" [class.activa]="reserva.status === 'ACTIVA'" [class.cancelada]="reserva.status === 'CANCELADA'">
+                {{ reserva.status }}
+              </span>
+            </td>
+            <td>
+              @if (canCancel(reserva)) {
+                <button
+                  type="button"
+                  class="btn-cancelar"
+                  [disabled]="cancelingId() === reserva.id"
+                  (click)="cancelReserva(reserva)"
+                >
+                  {{ cancelingId() === reserva.id ? 'Cancelando...' : 'Cancelar' }}
+                </button>
+              } @else {
+                <span class="cancelada-text">—</span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty">No hay reservas.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
